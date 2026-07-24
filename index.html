@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html class="dark" lang="ko">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="포스코센터 앞, 오후의 무거움을 날리는 가장 가벼운 한 끼. 무중력식당 — 고단백·저탄수화물 프리미엄 포케 &amp; 샐러드."/>
+  <title>무중력식당 | ZERO-GRAVITY DINING</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@500&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "deep-space": "#0B0E14",
+            "electric-violet": "#8B5CF6",
+            "cyan-blue": "#06B6D4",
+            "starlight": "#FFFFFF",
+            "on-surface": "#e2e2e2",
+            "on-surface-variant": "#cbc3d7",
+            "surface-container-lowest": "#0c0f0f",
+            "surface-container-low": "#1a1c1c",
+            "glass-stroke": "rgba(255,255,255,0.15)",
+            primary: "#d0bcff",
+            secondary: "#4cd7f6",
+          },
+          fontFamily: {
+            sora: ["Sora", "sans-serif"],
+            hanken: ["Hanken Grotesk", "sans-serif"],
+            mono: ["JetBrains Mono", "monospace"],
+          },
+          maxWidth: {
+            container: "1200px",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --deep-space: #0B0E14;
+      --electric-violet: #8B5CF6;
+      --cyan-blue: #06B6D4;
+      --starlight: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.03);
+      --glass-stroke: rgba(255, 255, 255, 0.12);
+      --nebula: rgba(139, 92, 246, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--deep-space);
+      color: #e2e2e2;
+      font-family: "Hanken Grotesk", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-sora { font-family: "Sora", sans-serif; }
+    .font-mono { font-family: "JetBrains Mono", monospace; }
+
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-stroke);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #8B5CF6, #06B6D4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .propulsion {
+      background: linear-gradient(90deg, #8B5CF6, #06B6D4);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.35);
+      transition: box-shadow 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+    .propulsion:hover {
+      box-shadow: 0 0 48px rgba(139, 92, 246, 0.55), 0 0 24px rgba(6, 182, 212, 0.35);
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .propulsion:active { transform: scale(0.97); }
+
+    .floating {
+      animation: floatY 6s ease-in-out infinite;
+    }
+    .floating-slow {
+      animation: floatY 8s ease-in-out infinite;
+    }
+    .floating-delay {
+      animation: floatY 7s ease-in-out infinite;
+      animation-delay: -2.5s;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; }
+      50% { opacity: 0.9; }
+    }
+
+    @keyframes nebulaPulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.08); }
+    }
+
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #fff;
+      animation: twinkle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 36px rgba(139, 92, 246, 0.18);
+    }
+    .menu-card:hover .menu-float {
+      transform: translateY(-14px) scale(1.04);
+    }
+    .menu-float {
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .ticket {
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 100%, 0% 100%,
+        0% 72%, 4% 68%, 4% 32%, 0% 28%
+      );
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      border-bottom: 1px solid var(--glass-stroke);
+      border-radius: 0.75rem;
+      color: #fff;
+      padding: 1rem 1.1rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .input-field:focus {
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.12);
+    }
+    .input-field::placeholder { color: rgba(203, 195, 215, 0.45); }
+
+    select.input-field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2306B6D4' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .nav-link {
+      color: #cbc3d7;
+      transition: color 0.25s ease;
+    }
+    .nav-link:hover { color: #8B5CF6; }
+
+    .mobile-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    .mobile-panel.open { max-height: 320px; }
+
+    .hero-glow {
+      animation: nebulaPulse 10s ease-in-out infinite;
+    }
+
+    .map-frame {
+      filter: grayscale(0.35) contrast(1.05) brightness(0.85);
+      transition: filter 0.6s ease;
+    }
+    .map-frame:hover {
+      filter: grayscale(0) contrast(1) brightness(1);
+    }
+
+    .form-success {
+      display: none;
+    }
+    .form-success.show {
+      display: block;
+    }
+    .form-fields.hide {
+      display: none;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #8B5CF6, #06B6D4);
+      box-shadow: 0 0 12px rgba(139, 92, 246, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="starfield" class="fixed inset-0 -z-10 pointer-events-none" aria-hidden="true"></div>
+  <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="hero-glow absolute -top-32 left-1/4 w-[480px] h-[480px] rounded-full bg-electric-violet/20 blur-[120px]"></div>
+    <div class="hero-glow absolute top-1/3 -right-20 w-[360px] h-[360px] rounded-full bg-cyan-blue/15 blur-[100px]" style="animation-delay:-4s"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="fixed top-0 w-full z-50 border-b border-white/10 bg-deep-space/50 backdrop-blur-xl">
+    <div class="flex justify-between items-center px-5 md:px-16 lg:px-20 py-4 max-w-container mx-auto">
+      <a href="#top" class="flex items-center gap-2 group">
+        <span class="material-symbols-outlined text-electric-violet text-[28px]" style="font-variation-settings:'FILL' 1">rocket_launch</span>
+        <span class="font-sora text-lg md:text-xl font-bold tracking-tight text-starlight">무중력식당</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-9">
+        <a class="nav-link font-sora text-sm" href="#menu">메뉴 보기</a>
+        <a class="nav-link font-sora text-sm" href="#event">오픈 이벤트</a>
+        <a class="nav-link font-sora text-sm" href="#location">오시는 길</a>
+        <a class="propulsion px-5 py-2.5 rounded-full font-sora text-sm font-semibold text-white" href="#ticket">탑승권 받기</a>
+      </nav>
+      <button id="menu-toggle" class="md:hidden material-symbols-outlined text-starlight text-3xl" aria-label="메뉴 열기" type="button">menu</button>
+    </div>
+    <div id="mobile-menu" class="mobile-panel md:hidden border-t border-white/5 bg-deep-space/95 backdrop-blur-xl">
+      <div class="flex flex-col gap-1 px-5 py-4">
+        <a class="nav-link font-sora py-3" href="#menu">메뉴 보기</a>
+        <a class="nav-link font-sora py-3" href="#event">오픈 이벤트</a>
+        <a class="nav-link font-sora py-3" href="#location">오시는 길</a>
+        <a class="propulsion mt-2 text-center px-5 py-3 rounded-full font-sora text-sm font-semibold text-white" href="#ticket">탑승권 받기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="relative min-h-[100svh] flex items-end md:items-center pt-24 pb-16 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="assets/hero-poke.png"
+          alt=""
+          class="w-full h-full object-cover object-[center_30%] scale-105"
+          fetchpriority="high"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-deep-space via-deep-space/85 to-deep-space/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-deep-space via-deep-space/40 to-deep-space/55"></div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-container mx-auto px-5 md:px-16 lg:px-20">
+        <div class="max-w-xl space-y-6 md:space-y-8">
+          <p class="font-sora text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-starlight leading-[1.15]">
+            무중력식당
+          </p>
+          <h1 class="font-sora text-2xl sm:text-3xl md:text-4xl font-bold leading-snug text-starlight">
+            오후의 무거움을 날리는<br/>
+            <span class="gradient-text">가장 가벼운 한 끼</span>
+          </h1>
+          <p class="font-hanken text-base md:text-lg text-on-surface-variant max-w-md leading-relaxed">
+            테헤란로, 드디어 중력이 사라지다. 포스코센터 앞에 도착했습니다.
+          </p>
+          <div class="pt-2">
+            <a
+              href="#ticket"
+              class="propulsion inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-sora text-sm md:text-base font-semibold text-white"
+            >
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings:'FILL' 1">rocket_launch</span>
+              무중력 탑승권(쿠폰) 즉시 받기
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section id="story" class="py-24 md:py-32 relative">
+      <div class="max-w-container mx-auto px-5 md:px-16 lg:px-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+          <div class="reveal space-y-6">
+            <span class="inline-block font-mono text-xs tracking-[0.15em] text-cyan-blue uppercase">Brand Story</span>
+            <h2 class="font-sora text-3xl md:text-4xl font-bold text-starlight">왜 '무중력식당'인가요?</h2>
+            <div class="space-y-5 text-on-surface-variant text-base md:text-lg leading-relaxed">
+              <p>점심 식사 후 쏟아지는 졸음과 더부룩함, 바쁜 직장인의 일상을 무겁게 누르는 중력과 같습니다.</p>
+              <p><strong class="text-starlight font-semibold">무중력식당</strong>은 몸을 무겁게 만드는 과도한 탄수화물과 설탕을 비워내고, 정갈한 고단백 식재료와 프레시 그린으로 채웠습니다.</p>
+              <p>식사 후에도 가벼운 스텝으로 오피스로 복귀하세요. 당신의 오후가 달라집니다.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-4">
+              <div class="glass rounded-2xl p-5">
+                <p class="font-mono text-xs tracking-widest text-electric-violet mb-2">LOW GI</p>
+                <p class="font-sora text-lg font-semibold text-starlight">혈당 스파이크↓</p>
+                <p class="text-sm text-on-surface-variant mt-1">가벼움을 설계한 레시피</p>
+              </div>
+              <div class="glass rounded-2xl p-5">
+                <p class="font-mono text-xs tracking-widest text-cyan-blue mb-2">HIGH PROTEIN</p>
+                <p class="font-sora text-lg font-semibold text-starlight">고단백 연료</p>
+                <p class="text-sm text-on-surface-variant mt-1">오후의 집중력 유지</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal relative">
+            <div class="relative aspect-square max-w-md mx-auto">
+              <div class="absolute inset-8 rounded-full bg-electric-violet/20 blur-3xl"></div>
+              <div class="absolute inset-0 floating">
+                <img
+                  src="assets/hero-poke.png"
+                  alt="무중력 상태로 떠 있는 시그니처 포케 볼"
+                  class="w-full h-full object-cover rounded-[2rem] border border-white/15 shadow-[0_0_60px_rgba(139,92,246,0.25)]"
+                />
+              </div>
+              <div class="absolute -bottom-4 -left-2 md:left-0 glass rounded-2xl px-4 py-3 floating-delay">
+                <p class="font-sora text-2xl font-bold text-cyan-blue leading-none">0G</p>
+                <p class="font-mono text-[10px] tracking-widest text-on-surface-variant mt-1">WEIGHTLESS</p>
+              </div>
+              <div class="absolute top-6 -right-2 md:right-0 glass rounded-2xl px-4 py-3 floating-slow">
+                <p class="font-mono text-[10px] tracking-widest text-electric-violet">PROTEIN</p>
+                <p class="font-sora text-lg font-semibold text-starlight">32g+</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Menu -->
+    <section id="menu" class="py-24 md:py-32 bg-surface-container-lowest/60 relative">
+      <div class="max-w-container mx-auto px-5 md:px-16 lg:px-20">
+        <div class="reveal text-center mb-16 md:mb-20">
+          <span class="font-mono text-xs tracking-[0.15em] text-electric-violet uppercase block mb-4">맛의 은하계</span>
+          <h2 class="font-sora text-3xl md:text-5xl font-bold text-starlight">시그니처 메뉴</h2>
+          <p class="mt-4 text-on-surface-variant max-w-lg mx-auto">지구에서 가장 가벼운 한 끼. 네 가지 무중력 라인업.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
+          <!-- Menu 1 -->
+          <article class="reveal menu-card glass rounded-[1.75rem] p-6 pt-8 flex flex-col relative overflow-visible group">
+            <div class="menu-float mb-5 h-36 flex items-center justify-center">
+              <div class="w-32 h-32 rounded-full overflow-hidden border border-white/10 shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                <img src="assets/hero-poke.png" alt="" class="w-full h-full object-cover object-[center_40%] scale-125"/>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-cyan-blue/60 text-cyan-blue">HIGH PROTEIN</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-electric-violet/60 text-electric-violet">LOW GI</span>
+            </div>
+            <h3 class="font-sora text-xl font-semibold text-starlight mb-2">생연어 &amp; 아보카도<br/>무중력 볼</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-grow mb-5">당일 직송 생연어와 숙성 아보카도가 만드는 미식의 유영.</p>
+            <p class="font-mono text-xl text-starlight">14,900<span class="text-sm text-on-surface-variant">원</span></p>
+          </article>
+
+          <!-- Menu 2 -->
+          <article class="reveal menu-card glass rounded-[1.75rem] p-6 pt-8 flex flex-col relative overflow-visible" style="transition-delay:80ms">
+            <div class="menu-float mb-5 h-36 flex items-center justify-center">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-br from-electric-violet/30 to-cyan-blue/20 border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(6,182,212,0.25)]">
+                <span class="material-symbols-outlined text-5xl text-cyan-blue" style="font-variation-settings:'FILL' 1">set_meal</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-cyan-blue/60 text-cyan-blue">HIGH OMEGA-3</span>
+            </div>
+            <h3 class="font-sora text-xl font-semibold text-starlight mb-2">참치 타다키<br/>웜볼</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-grow mb-5">겉만 살짝 익힌 참치와 곡물 라이스로 채우는 오후의 에너지.</p>
+            <p class="font-mono text-xl text-starlight">15,900<span class="text-sm text-on-surface-variant">원</span></p>
+          </article>
+
+          <!-- Menu 3 -->
+          <article class="reveal menu-card glass rounded-[1.75rem] p-6 pt-8 flex flex-col relative overflow-visible" style="transition-delay:160ms">
+            <div class="menu-float mb-5 h-36 flex items-center justify-center">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-br from-cyan-blue/25 to-electric-violet/20 border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.25)]">
+                <span class="material-symbols-outlined text-5xl text-electric-violet" style="font-variation-settings:'FILL' 1">egg_alt</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-cyan-blue/60 text-cyan-blue">LEAN PROTEIN</span>
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-electric-violet/60 text-electric-violet">LOW CAL</span>
+            </div>
+            <h3 class="font-sora text-xl font-semibold text-starlight mb-2">수비드 닭가슴살<br/>&amp; 수란 포케</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-grow mb-5">부드러운 수비드 닭가슴살과 고소한 수란이 선사하는 가벼움의 극치.</p>
+            <p class="font-mono text-xl text-starlight">12,900<span class="text-sm text-on-surface-variant">원</span></p>
+          </article>
+
+          <!-- Menu 4 -->
+          <article class="reveal menu-card glass rounded-[1.75rem] p-6 pt-8 flex flex-col relative overflow-visible" style="transition-delay:240ms">
+            <div class="menu-float mb-5 h-36 flex items-center justify-center">
+              <div class="w-32 h-32 rounded-full bg-gradient-to-br from-electric-violet/35 to-deep-space border border-white/10 flex items-center justify-center shadow-[0_0_30px_rgba(139,92,246,0.3)]">
+                <span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings:'FILL' 1">spa</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2 mb-3">
+              <span class="font-mono text-[10px] px-2.5 py-1 rounded-full border border-electric-violet/60 text-electric-violet">VEGAN OPTION</span>
+            </div>
+            <h3 class="font-sora text-xl font-semibold text-starlight mb-2">우주 수제 트러플<br/>소스 샐러드</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed flex-grow mb-5">고급 트러플 향이 은하수처럼 퍼지는 감동의 샐러드.</p>
+            <p class="font-mono text-xl text-starlight">13,900<span class="text-sm text-on-surface-variant">원</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grand Opening Event -->
+    <section id="event" class="py-24 md:py-32 relative overflow-hidden">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-electric-violet/15 blur-[140px] pointer-events-none"></div>
+      <div class="max-w-container mx-auto px-5 md:px-16 lg:px-20 relative z-10">
+        <div class="reveal text-center mb-14 md:mb-16">
+          <span class="font-mono text-xs tracking-[0.15em] text-cyan-blue uppercase block mb-4">오픈 스테이션</span>
+          <h2 class="font-sora text-3xl md:text-5xl font-bold text-starlight mb-3">첫 탑승 가이드</h2>
+          <p class="text-on-surface-variant">포스코센터점 Grand Opening 혜택</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+          <article class="reveal glass ticket p-8 md:pl-10 relative group">
+            <div class="absolute -right-2 -bottom-2 font-sora text-7xl font-bold text-white/[0.04] group-hover:text-white/[0.08] transition-colors select-none">01</div>
+            <span class="font-mono text-[10px] tracking-widest text-electric-violet mb-3 inline-block">BENEFIT 01 · 선착순</span>
+            <h3 class="font-sora text-xl md:text-2xl font-semibold text-starlight mb-3 leading-snug">지구인 첫 탑승<br/>100명 무료</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">오픈 당일 오전 11:00부터 선착순 100명에게 무중력 시그니처 볼 <strong class="text-starlight">100% 무료</strong> 제공. 포스코센터 인근 방문 고객 전체.</p>
+          </article>
+
+          <article class="reveal glass ticket p-8 md:pl-10 relative group border-cyan-blue/25" style="transition-delay:100ms">
+            <div class="absolute -right-2 -bottom-2 font-sora text-7xl font-bold text-white/[0.04] group-hover:text-white/[0.08] transition-colors select-none">02</div>
+            <span class="font-mono text-[10px] tracking-widest text-cyan-blue mb-3 inline-block">BENEFIT 02 · 사전등록</span>
+            <h3 class="font-sora text-xl md:text-2xl font-semibold text-starlight mb-3 leading-snug">무중력 토핑<br/>100% 당첨 쿠폰</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">사전 등록 시 프리미엄 토핑(아보카도/생연어 추가) <strong class="text-starlight">100% 증정</strong>. 휴대폰으로 모바일 QR 쿠폰 즉시 발송.</p>
+          </article>
+
+          <article class="reveal glass ticket p-8 md:pl-10 relative group" style="transition-delay:200ms">
+            <div class="absolute -right-2 -bottom-2 font-sora text-7xl font-bold text-white/[0.04] group-hover:text-white/[0.08] transition-colors select-none">03</div>
+            <span class="font-mono text-[10px] tracking-widest text-electric-violet mb-3 inline-block">BENEFIT 03 · 기업우대</span>
+            <h3 class="font-sora text-xl md:text-2xl font-semibold text-starlight mb-3 leading-snug">사원증 인증<br/>20% 할인</h3>
+            <p class="text-sm text-on-surface-variant leading-relaxed">포스코 및 인근 기업 사원증/명함 제시 시 오픈 주간 전 메뉴 <strong class="text-starlight">20% 할인</strong>. Grand Opening 첫 일주일.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Registration CTA -->
+    <section id="ticket" class="py-24 md:py-32">
+      <div class="max-w-[720px] mx-auto px-5">
+        <div class="reveal glass rounded-[2rem] md:rounded-[2.5rem] p-8 md:p-14 relative shadow-[0_0_50px_rgba(139,92,246,0.18)] border-electric-violet/20">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-deep-space px-6 py-2 border border-white/15 rounded-full">
+            <span class="font-mono text-xs tracking-[0.12em] text-electric-violet">BOARDING PASS</span>
+          </div>
+
+          <div class="text-center mb-8 md:mb-10 pt-2">
+            <h2 class="font-sora text-2xl md:text-3xl font-bold text-starlight mb-3">탑승권 발행</h2>
+            <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
+              지금 등록하시면 오픈 당일 사용 가능한 100% 당첨 쿠폰이 즉시 발송됩니다.<br class="hidden sm:block"/>
+              스팸 문자 없이, 오픈 기념 혜택 정보만 깔끔하게 안내합니다.
+            </p>
+          </div>
+
+          <div id="form-success" class="form-success text-center py-8">
+            <span class="material-symbols-outlined text-5xl text-cyan-blue mb-4" style="font-variation-settings:'FILL' 1">check_circle</span>
+            <h3 class="font-sora text-2xl font-bold text-starlight mb-2">탑승권 발급 완료</h3>
+            <p class="text-on-surface-variant">입력하신 번호로 모바일 QR 쿠폰을 보내드렸습니다.<br/>오픈 당일, 테헤란로에서 뵙겠습니다.</p>
+          </div>
+
+          <form id="boarding-form" class="form-fields space-y-5" novalidate>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="space-y-2">
+                <label class="font-mono text-[11px] tracking-widest text-on-surface-variant ml-1" for="name">NAME</label>
+                <input class="input-field" id="name" name="name" type="text" placeholder="성함을 입력하세요" required autocomplete="name"/>
+              </div>
+              <div class="space-y-2">
+                <label class="font-mono text-[11px] tracking-widest text-on-surface-variant ml-1" for="phone">PHONE</label>
+                <input class="input-field" id="phone" name="phone" type="tel" placeholder="010-0000-0000" required autocomplete="tel" pattern="[0-9\-]+"/>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <label class="font-mono text-[11px] tracking-widest text-on-surface-variant ml-1" for="time-slot">주 이용 시간대</label>
+              <select class="input-field" id="time-slot" name="time-slot" required>
+                <option value="" disabled selected>선택하세요</option>
+                <option value="lunch">점심</option>
+                <option value="dinner">저녁</option>
+                <option value="takeout">포장·배달</option>
+              </select>
+            </div>
+            <div class="flex items-start gap-3 py-2">
+              <input
+                class="mt-0.5 rounded border-white/20 bg-white/5 text-electric-violet focus:ring-electric-violet focus:ring-offset-0"
+                id="privacy"
+                name="privacy"
+                type="checkbox"
+                required
+              />
+              <label class="text-xs text-on-surface-variant leading-relaxed" for="privacy">
+                개인정보 수집 및 이용에 동의합니다. (쿠폰 발송 및 오픈 안내 목적, 수집 항목: 성함·휴대폰 번호)
+              </label>
+            </div>
+            <p id="form-error" class="hidden text-sm text-[#ffb4ab]"></p>
+            <button class="propulsion w-full py-4 rounded-2xl font-sora text-base font-semibold text-white" type="submit">
+              무중력 탑승권 받기
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section id="location" class="py-24 md:py-32 bg-surface-container-lowest/40">
+      <div class="max-w-container mx-auto px-5 md:px-16 lg:px-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div class="reveal space-y-8">
+            <div>
+              <span class="font-mono text-xs tracking-[0.15em] text-cyan-blue uppercase block mb-4">도착지: 테헤란로</span>
+              <h2 class="font-sora text-3xl md:text-4xl font-bold text-starlight">포스코센터점</h2>
+            </div>
+            <ul class="space-y-6">
+              <li class="flex gap-4">
+                <span class="material-symbols-outlined text-cyan-blue shrink-0">location_on</span>
+                <div>
+                  <h3 class="font-sora font-semibold text-starlight mb-1">주소</h3>
+                  <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">서울특별시 강남구 테헤란로 (포스코센터 도보 2분 거리)</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="material-symbols-outlined text-cyan-blue shrink-0">schedule</span>
+                <div>
+                  <h3 class="font-sora font-semibold text-starlight mb-1">영업시간</h3>
+                  <p class="text-on-surface-variant text-sm md:text-base leading-relaxed">
+                    평일 10:30–21:00 (Break 15:00–17:00 / L.O. 20:30)<br/>
+                    토·일 11:00–20:00 (배달·포장 특화)
+                  </p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="material-symbols-outlined text-cyan-blue shrink-0">local_parking</span>
+                <div>
+                  <h3 class="font-sora font-semibold text-starlight mb-1">주차</h3>
+                  <p class="text-on-surface-variant text-sm md:text-base">건물 내 주차 가능 (1시간 무료)</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="material-symbols-outlined text-cyan-blue shrink-0">call</span>
+                <div>
+                  <h3 class="font-sora font-semibold text-starlight mb-1">문의</h3>
+                  <p class="text-on-surface-variant text-sm md:text-base">02-XXX-XXXX</p>
+                </div>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm text-on-surface-variant hover:text-starlight hover:border-electric-violet/40 transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]">photo_camera</span>
+                @zero_gravity_posco
+              </a>
+              <a
+                href="https://map.naver.com/v5/search/%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%84%BC%ED%84%B0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="glass inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm text-on-surface-variant hover:text-starlight hover:border-cyan-blue/40 transition-colors"
+              >
+                <span class="material-symbols-outlined text-[18px]">map</span>
+                네이버 지도 저장하기
+              </a>
+            </div>
+          </div>
+
+          <div class="reveal h-[320px] md:h-[420px] glass rounded-[2rem] overflow-hidden border-cyan-blue/10 relative">
+            <iframe
+              class="map-frame w-full h-full border-0"
+              title="포스코센터 위치"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=%ED%8F%AC%EC%8A%A4%EC%BD%94%EC%84%BC%ED%84%B0%20%EC%84%9C%EC%9A%B8&hl=ko&z=16&output=embed"
+              allowfullscreen
+            ></iframe>
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-t from-deep-space/40 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full py-12 border-t border-white/10 bg-deep-space">
+    <div class="max-w-container mx-auto px-5 md:px-16 lg:px-20 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1">rocket_launch</span>
+          <span class="font-sora text-lg font-bold text-primary">무중력식당</span>
+        </div>
+        <p class="font-mono text-[11px] tracking-wider text-on-surface-variant/50 uppercase">Lightest Meal on Earth.</p>
+        <p class="text-xs text-on-surface-variant/50 leading-relaxed pt-2">
+          상호명: 무중력식당 POSCO점<br/>
+          사업자 등록번호: XXX-XX-XXXXX<br/>
+          대표자: OOO<br/>
+          주소: 서울특별시 강남구 테헤란로 XX길 XX
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="font-mono text-[11px] tracking-widest text-starlight mb-3">SYSTEMS</p>
+          <ul class="space-y-2 text-sm text-on-surface-variant/60">
+            <li><a class="hover:text-cyan-blue transition-colors" href="#menu">Menu</a></li>
+            <li><a class="hover:text-cyan-blue transition-colors" href="#event">Event</a></li>
+            <li><a class="hover:text-cyan-blue transition-colors" href="#location">Location</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-mono text-[11px] tracking-widest text-starlight mb-3">LEGAL</p>
+          <ul class="space-y-2 text-sm text-on-surface-variant/60">
+            <li><a class="hover:text-cyan-blue transition-colors" href="#ticket">Privacy</a></li>
+            <li><a class="hover:text-cyan-blue transition-colors" href="#location">Corporate</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col md:items-end justify-between gap-4">
+        <div class="flex gap-3">
+          <a class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-electric-violet/20 transition-all" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램">
+            <span class="material-symbols-outlined text-sm">photo_camera</span>
+          </a>
+          <a class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-electric-violet/20 transition-all" href="#ticket" aria-label="탑승권">
+            <span class="material-symbols-outlined text-sm">mail</span>
+          </a>
+        </div>
+        <p class="font-mono text-[10px] text-on-surface-variant/40 tracking-wide">© 2026 Zero-Gravity Dining. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Starfield
+      const starfield = document.getElementById("starfield");
+      const count = window.matchMedia("(max-width: 768px)").matches ? 60 : 110;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        const size = Math.random() * 2.2 + 0.6;
+        star.style.width = size + "px";
+        star.style.height = size + "px";
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.animationDelay = Math.random() * 4 + "s";
+        star.style.animationDuration = 2 + Math.random() * 3 + "s";
+        starfield.appendChild(star);
+      }
+
+      // Mobile menu
+      const toggle = document.getElementById("menu-toggle");
+      const panel = document.getElementById("mobile-menu");
+      toggle.addEventListener("click", () => {
+        const open = panel.classList.toggle("open");
+        toggle.textContent = open ? "close" : "menu";
+        toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      });
+      panel.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          panel.classList.remove("open");
+          toggle.textContent = "menu";
+        });
+      });
+
+      // Smooth scroll (native css + offset for fixed header)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          const id = anchor.getAttribute("href");
+          if (!id || id === "#") return;
+          const target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          const top = target.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({ top, behavior: "smooth" });
+        });
+      });
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      );
+      reveals.forEach((el) => io.observe(el));
+
+      // Scroll progress
+      const bar = document.getElementById("scroll-progress");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const doc = document.documentElement;
+          const max = doc.scrollHeight - doc.clientHeight;
+          const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+          bar.style.width = pct + "%";
+        },
+        { passive: true }
+      );
+
+      // Form
+      const form = document.getElementById("boarding-form");
+      const success = document.getElementById("form-success");
+      const errorEl = document.getElementById("form-error");
+      const phoneInput = document.getElementById("phone");
+
+      phoneInput.addEventListener("input", () => {
+        let v = phoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+        if (v.length > 7) v = v.slice(0, 3) + "-" + v.slice(3, 7) + "-" + v.slice(7);
+        else if (v.length > 3) v = v.slice(0, 3) + "-" + v.slice(3);
+        phoneInput.value = v;
+      });
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errorEl.classList.add("hidden");
+
+        const name = form.name.value.trim();
+        const phone = form.phone.value.trim();
+        const slot = form["time-slot"].value;
+        const privacy = form.privacy.checked;
+
+        if (!name || !phone || !slot || !privacy) {
+          errorEl.textContent = "필수 항목을 모두 입력·동의해 주세요.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+        if (!/^010-\d{4}-\d{4}$/.test(phone)) {
+          errorEl.textContent = "휴대폰 번호는 010-0000-0000 형식으로 입력해 주세요.";
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        form.classList.add("hide");
+        success.classList.add("show");
+      });
+    })();
+  </script>
+</body>
+</html>
